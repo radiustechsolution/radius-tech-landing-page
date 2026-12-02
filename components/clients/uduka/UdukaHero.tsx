@@ -324,9 +324,9 @@ export function UdukaHero() {
             <GlowButton href="#platform" variant="primary" size="lg">
               Explore the Platform
             </GlowButton>
-            <GlowButton href="/#work" variant="outline" size="lg">
+            {/* <GlowButton href="/#work" variant="outline" size="lg">
               See Our Work
-            </GlowButton>
+            </GlowButton> */}
           </div>
         </motion.div>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 
 import { LogoMark } from "@/components/brand/Logo";
@@ -26,9 +27,14 @@ function CurrentYear() {
 }
 
 export function Footer() {
+  // Client pages end with their own closing, so they skip the "Got an idea?" panel.
+  const pathname = usePathname();
+  const showCta = !pathname?.startsWith("/clients/");
+
   return (
-    <footer className="relative overflow-hidden pt-24">
+    <footer className={showCta ? "relative overflow-hidden pt-24" : "relative overflow-hidden pt-4"}>
       {/* CTA panel */}
+      {showCta && (
       <div className="container-x">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -70,6 +76,7 @@ export function Footer() {
           </div>
         </motion.div>
       </div>
+      )}
 
       {/* Columns */}
       <div className="container-x mt-20 grid gap-12 md:grid-cols-12">
