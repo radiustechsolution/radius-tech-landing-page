@@ -52,7 +52,13 @@ const counts: [number, string][] = [
 /* Card visuals                                                        */
 /* ------------------------------------------------------------------ */
 
-function PhonePeek({ dark, children }: { dark?: boolean; children: React.ReactNode }) {
+function PhonePeek({
+  dark,
+  children,
+}: {
+  dark?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <div className="absolute inset-x-0 top-6 flex justify-center transition-transform duration-700 ease-out group-hover:-translate-y-3">
       <PhoneFrame dark={dark} className="w-[210px]">
@@ -94,11 +100,16 @@ function AdminPeek({ kind }: { kind: "personal" | "business" | "merchants" }) {
               <UpayMark className="size-5 text-[10px]" />
               <span className="text-[10px] font-semibold">{title}</span>
             </div>
-            <span className="rounded-md bg-white px-2 py-0.5 text-[8px] text-[#7a8396] ring-1 ring-[#e6eaf2]">Search</span>
+            <span className="rounded-md bg-white px-2 py-0.5 text-[8px] text-[#7a8396] ring-1 ring-[#e6eaf2]">
+              Search
+            </span>
           </div>
           <div className="mt-2.5 overflow-hidden rounded-lg bg-white ring-1 ring-[#e6eaf2]">
             {rows.map(([a, b, c]) => (
-              <div key={a} className="grid grid-cols-[1.6fr_1fr_1fr] items-center border-b border-[#eef1f6] px-2.5 py-2 text-[8.5px] last:border-0">
+              <div
+                key={a}
+                className="grid grid-cols-[1.6fr_1fr_1fr] items-center border-b border-[#eef1f6] px-2.5 py-2 text-[8.5px] last:border-0"
+              >
                 <span className="truncate font-medium">{a}</span>
                 <span className="text-[#5b6476]">{b}</span>
                 <span
@@ -139,10 +150,16 @@ function WebsitePeek() {
           <p className="relative mt-5 max-w-[70%] text-[17px] leading-tight font-semibold tracking-tight">
             Banking that moves at your speed
           </p>
-          <p className="relative mt-1.5 text-[8.5px] text-white/55">Send, spend, save and get paid.</p>
+          <p className="relative mt-1.5 text-[8.5px] text-white/55">
+            Send, spend, save and get paid.
+          </p>
           <div className="relative mt-3 flex gap-1.5">
-            <span className="rounded-md bg-white px-2.5 py-1 text-[8px] font-semibold text-[#0b1220]">App Store</span>
-            <span className="rounded-md bg-white/10 px-2.5 py-1 text-[8px] font-semibold">Google Play</span>
+            <span className="rounded-md bg-white px-2.5 py-1 text-[8px] font-semibold text-[#0b1220]">
+              App Store
+            </span>
+            <span className="rounded-md bg-white/10 px-2.5 py-1 text-[8px] font-semibold">
+              Google Play
+            </span>
           </div>
         </div>
       </BrowserFrame>
@@ -161,8 +178,22 @@ function MerchantsPeek() {
 }
 
 const visuals: Record<ProductKey, { node: React.ReactNode; h: string }> = {
-  personal: { node: <PhonePeek><UpayHome /></PhonePeek>, h: "h-[300px]" },
-  business: { node: <PhonePeek dark><BusinessHome /></PhonePeek>, h: "h-[300px]" },
+  personal: {
+    node: (
+      <PhonePeek>
+        <UpayHome />
+      </PhonePeek>
+    ),
+    h: "h-[300px]",
+  },
+  business: {
+    node: (
+      <PhonePeek dark>
+        <BusinessHome />
+      </PhonePeek>
+    ),
+    h: "h-[300px]",
+  },
   merchants: { node: <MerchantsPeek />, h: "h-[260px]" },
   "admin-personal": { node: <AdminPeek kind="personal" />, h: "h-[210px]" },
   "admin-business": { node: <AdminPeek kind="business" />, h: "h-[210px]" },
@@ -323,16 +354,16 @@ export function Platform() {
         >
           <BeamCard delay={-3} speed={9}>
             <div className="relative flex flex-col gap-5 p-6 md:flex-row md:items-center md:gap-8 md:p-8">
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-silver-200">
+              {/* <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-silver-200">
                 <G name="shield" className="size-6" />
-              </span>
+              </span> */}
               <div>
                 <h3 className="text-xl font-medium tracking-tight text-white md:text-2xl">
-                  Built exclusively for {client.name}
+                  To be built exclusively for {client.name}
                 </h3>
                 <p className="mt-1.5 max-w-2xl text-silver-400">
-                  You will have full ownership of the platform. It is
-                  developed for you alone and never shared with anyone else.
+                  You will have full ownership of the platform. It is developed
+                  for you alone and never shared with anyone else.
                 </p>
               </div>
             </div>
